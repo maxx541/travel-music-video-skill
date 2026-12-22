@@ -1,0 +1,29 @@
+# 新專案從這份開始：填好路徑就能跑 song 和 scout，選好畫面再補 shots。
+title = "旅行名_第1版"
+src = 'E:\素材資料夾'
+out = 'E:\素材資料夾\匯出\音樂影片'
+work = 'E:\素材資料夾\_工作\音樂影片'
+song = 'E:\素材資料夾\_工作\音樂影片\song\歌.mp3'
+song_end = 90.0          # 跑完 song 再改成樂段收尾的秒數
+# end = 105.0            # 有結尾圖卡才需要，比 song_end 長
+# fade_out = [86.0, 2.4] # 轉黑：開始秒, 花幾秒
+grade = "dream"
+
+shots = [
+  {cut = 0.0, clip = "Day01/*_0003_D.MP4", at = 10.0, car = true},
+  # {cut = 3.6, clip = "Day01/*_0009_D.MP4", at = 17.8, z = [1.03, 1.08], c = [0.5, 0.5]},
+  # {cut = 7.0, clip = "Day02/*_0001_D.MP4", at = 5.0, trans = "fade", xf = 0.4},   # 換天才疊化
+]
+
+voices = [
+  # {t = 1.0, dur = 3.0, clip = "Day01/*_0003_D.MP4", at = 55.9},
+]
+ambience = [
+  # {from = 58.8, to = 65.5, clip = "Day02/*_0001_D.MP4", at = 0.0, dur = 5.0, band = [2300, 9500], reverb = 0.45, db = -36},
+]
+leaks = [
+  # {at = 7.0, style = "dawn", color = "dawn"},
+]
+card = [
+  # {text = "一行字", y = 0.47, in = 88.5, out = 95.0, font = "zh", size = 0.045},
+]
