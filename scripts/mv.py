@@ -59,7 +59,7 @@ def enc(q):
             else ["-c:v", "libx264", "-preset", "veryfast", "-crf", str(q)]) + ["-pix_fmt", "yuv420p"]
 
 def decode(path, w, h):
-    """回傳 (輸入參數, 縮放濾鏡)。有 NVIDIA 就在解碼時直接縮小，4K 快很多"""
+    """回傳 (輸入參數, 縮放濾鏡)。有 NVIDIA 就在解碼時直接縮小，4K 快很多。只給 scout 用"""
     codec = probe(path)[0]
     if nvenc() and codec in ("h264", "hevc", "av1", "vp9"): return ["-c:v", codec + "_cuvid", "-resize", f"{w}x{h}"], ""
     return [], f"scale={w}:{h},"
@@ -122,13 +122,13 @@ def layout(C):
 
 def segment(C, s, n, H, tmp):
     F, W = C["fps"], WIDTH[H]; iw, ih = INNER[H]; path = source(C, s["clip"])
-    key = hashlib.md5(json.dumps([path, {k: s[k] for k in ("at", "speed", "z", "c", "stab", "lift")}, n, H, F]).encode()).hexdigest()[:12]
+    key = hashlib.md5(json.dumps([path, {k: s[k] for k in ("at", "speed", "z", "c", "stab", "lift")}, n, H, F, "cpu"]).encode()).hexdigest()[:12]
     out = os.path.join(tmp, key + ".mkv")
     if os.path.exists(out): return out
     need = n / F * s["speed"]; dur = probe(path)[1]
     if s["at"] + need > dur: raise ValueError(f"{s['clip']} @{s['at']} 需要 {need:.1f} 秒，超出素材長度 {dur:.1f}")
     raw, stab, png, trf = (f"{key}_{x}" for x in ("raw.mkv", "stab.mkv", "f.png", "v.trf"))
-    dec, sc = decode(path, iw, ih)
+    dec, sc = [], f"scale={iw}:{ih},"      # 成片一律用 CPU 解碼：cuvid 偶爾會把某一格換成稍後的畫面
     run(dec + ["-ss", f"{s['at']:.3f}", "-t", f"{need + .4:.3f}", "-i", path, "-an", "-vf",
                f"{sc}setpts=(PTS-STARTPTS)/{s['speed']},fps={F},tpad=stop_mode=clone:stop_duration=1", "-frames:v", str(n)] + enc(14) + [raw], cwd=tmp)
     if s["stab"]:
