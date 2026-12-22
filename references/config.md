@@ -1,6 +1,6 @@
 # 設定檔與指令
 
-需要：ffmpeg 7 以上（含 vidstab）、Python 3.11 以上、numpy、Pillow。有 NVIDIA 顯示卡會自動用硬體編解碼，沒有就改用 CPU，會慢很多。
+需要：ffmpeg 7 以上（含 vidstab）、Python 3.11 以上、numpy、Pillow。有 NVIDIA 顯示卡會自動用來編碼和 `scout` 抽格（成片的解碼固定用 CPU，原因見 `lessons.md`），沒有就改用 CPU，會慢很多。
 
 ## 指令
 
