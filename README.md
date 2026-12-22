@@ -19,6 +19,7 @@ pip install numpy pillow
 在 Claude Code 說「用這首歌幫我把這趟旅行剪成音樂影片」，或輸入 `/travel-music-video`。
 
 - `SKILL.md`：流程和審美標準
+- `references/selection.md`：選片順序（主題 > 氛圍 > 敘事）和調整方法
 - `references/config.md`：設定檔欄位和指令
 - `references/lessons.md`：踩過的坑
 - `examples/template.toml`：新專案的空白設定
